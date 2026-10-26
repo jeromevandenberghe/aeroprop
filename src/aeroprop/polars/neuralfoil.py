@@ -11,7 +11,7 @@ from scipy.interpolate import RegularGridInterpolator
 from types import SimpleNamespace
 
 
-def get_bemt_polars(aoa_bounds, Reynolds_bounds, n_aoa_vals=100, n_Re_vals=100, file_name=None, airfoil_name=None):
+def get_bemt_polars(aoa_bounds, Reynolds_bounds, n_aoa_vals=100, n_Re_vals=100, file_name=None, airfoil_name=None, xtr_lower=None, xtr_upper=None):
     """
     Function giving the polars in the input format required to perform bemt analysis:
     tables of Re, aoa, cl and cd. The bemt then interpolates the polars itself.
@@ -26,10 +26,14 @@ def get_bemt_polars(aoa_bounds, Reynolds_bounds, n_aoa_vals=100, n_Re_vals=100, 
         raise RuntimeError('Choose between a dat file and an airfoil name, you cannot do both')
     elif not file_name and not airfoil_name:
         raise RuntimeError('Choose between a dat file and an airfoil name, but give one input')
-    elif file_name:
+    elif file_name and xtr_lower == None and xtr_upper == None:
         aero = nf.get_aero_from_dat_file(filename=file_name, alpha=aoa_grid.ravel(), Re=Re_grid.ravel())
-    elif airfoil_name:
+    elif airfoil_name and xtr_lower == None and xtr_upper == None:
         aero = nf.get_aero_from_airfoil(airfoil=asb.Airfoil(airfoil_name), alpha=aoa_grid.ravel(), Re=Re_grid.ravel())
+    elif file_name:
+        aero = nf.get_aero_from_dat_file(filename=file_name, alpha=aoa_grid.ravel(), Re=Re_grid.ravel(), xtr_upper=xtr_upper, xtr_lower=xtr_lower)
+    elif airfoil_name:
+        aero = nf.get_aero_from_airfoil(airfoil=asb.Airfoil(airfoil_name), alpha=aoa_grid.ravel(), Re=Re_grid.ravel(), xtr_upper=xtr_upper, xtr_lower=xtr_lower)
 
     cl_matrix = np.asarray(aero["CL"]).reshape(n_aoa_vals, n_Re_vals)
     cd_matrix = np.asarray(aero["CD"]).reshape(n_aoa_vals, n_Re_vals)

@@ -39,7 +39,7 @@ aoa_bounds = [-20, 20]
 Reynolds_bounds = [20000.0, 500000.0]
 n_aoa_vals = 100
 n_Re_vals = 100
-Re_vect, aoa_vect, cl_matrix, cd_matrix = get_bemt_polars(aoa_bounds, Reynolds_bounds, n_aoa_vals, n_Re_vals, None, "mh114")
+Re_vect, aoa_vect, cl_matrix, cd_matrix = get_bemt_polars(aoa_bounds, Reynolds_bounds, n_aoa_vals, n_Re_vals, None, "mh114", xtr_lower=0.0, xtr_upper=0.0)
 
 # Configuration
 pycfg = {
@@ -94,8 +94,8 @@ polar_wing = get_liftingline_polars(aoa_bounds, Reynolds_bounds, n_aoa_vals, n_R
 # Run the coupling:
 dico = run_bemt_LLT(pycfg, np.array([0.259, 0.0, 0.108]), 0.0, 3.048, 0.7141, 0.0, 50, polar_wing, 1.46e-5)
 
-print("CL = ", dico['CL'] * 0.5 * 1.225 * 27.84**2 * 3.048 * 0.7141)
-print("CD_i = ", dico['CDi'] * 0.5 * 1.225 * 27.84**2 * 3.048 * 0.7141)
+print("L = ", dico['CL'] * 0.5 * 1.225 * 27.84**2 * 3.048 * 0.7141)
+print("D_i = ", dico['CDi'] * 0.5 * 1.225 * 27.84**2 * 3.048 * 0.7141)
 
 
 

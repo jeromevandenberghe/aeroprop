@@ -22,7 +22,7 @@ n_blades = 5
 R_tip = 0.576 / 2.0
 R_hub = 0.1168 / 2.0
 collective_pitch = 0.0
-n_elements = 50
+n_elements = 200
 
 blade_data = np.loadtxt(os.path.join(os.path.dirname(__file__),'geometry/x57_midspan_blade_geometry.txt'), skiprows = 1)
 r_R_vect = np.array(blade_data[:, 0])
@@ -38,7 +38,7 @@ aoa_bounds = [-20, 20]
 Reynolds_bounds = [20000.0, 300000.0]
 n_aoa_vals = 100
 n_Re_vals = 100
-Re_vect, aoa_vect, cl_matrix, cd_matrix = get_bemt_polars(aoa_bounds, Reynolds_bounds, n_aoa_vals, n_Re_vals, None, "mh114")
+Re_vect, aoa_vect, cl_matrix, cd_matrix = get_bemt_polars(aoa_bounds, Reynolds_bounds, n_aoa_vals, n_Re_vals, None, "mh114", xtr_lower=0.0, xtr_upper=0.0)
 
 # Configuration
 pycfg = {
