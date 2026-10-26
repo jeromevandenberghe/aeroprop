@@ -2,7 +2,8 @@ import numpy as np
 import os
 import matplotlib.pyplot as plt
 
-import bemt 
+import bemt
+from aeroprop.propulsion.bemt import run_bemt
 from clarkypolarsRe import clarkypolarsRe
 
 # Geometry
@@ -67,12 +68,6 @@ pycfg = {
     },
 }
 
-cfg = bemt.parse_config(pycfg)
-
-# Driver
-driver = bemt.Driver(cfg)
-driver.run()
-
 # Wake evaluation grid
 nx = 150
 nr = 100
@@ -82,10 +77,10 @@ X, R = np.meshgrid(x_vect, r_vect)
 coordinates = np.column_stack((X.ravel(), R.ravel(), np.zeros(X.size)))
 
 # Wake computation
-wake = driver.compute_wake(coordinates.ravel().tolist())
-va = np.asarray(wake.get_axial_velocity()).reshape(R.shape)
-vr = np.asarray(wake.get_radial_velocity()).reshape(R.shape)
-vu = np.asarray(wake.get_tangential_velocity()).reshape(R.shape)
+va, vr, vu = run_bemt(pycfg, coordinates)
+va = va.reshape(R.shape)
+vr = vr.reshape(R.shape)
+vu = vu.reshape(R.shape)
 
 # Axial velocity field
 plt.figure(figsize=(10, 5))
@@ -118,6 +113,8 @@ plt.title("Bemt - Tangential velocity")
 plt.tight_layout()
 
 plt.show()
+
+
 
 
 

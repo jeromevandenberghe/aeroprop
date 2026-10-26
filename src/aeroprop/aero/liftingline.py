@@ -305,7 +305,7 @@ class LiftingLine:
         u_n = np.asarray(self._wing.u_n)
         u_a = np.asarray(self._wing.u_a)
 
-        for it in range(500):
+        for it in range(5000):
             # local velocity vector divided by Vinf, size (n, 3)
             # in the paper this is vinfty + sum(v_ji G_j) eq. 14; the propellers add u_ext / Vinf
             # v_loc = np.zeros((n, 3))
@@ -398,7 +398,7 @@ class LiftingLine:
 
             delta_G = np.linalg.solve(J, -R)
 
-            G += delta_G
+            G += delta_G 
 
             print('delta_G', np.linalg.norm(delta_G))
             print('R norm', np.linalg.norm(R))
