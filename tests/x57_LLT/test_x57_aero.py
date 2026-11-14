@@ -24,7 +24,7 @@ twist = 0.0
 nstrips = 100
 
 # Freestream
-vinf = 27.84
+vinf = 29.83829
 alpha = 0.0
 rho = 1.225
 nu = 1.46e-5

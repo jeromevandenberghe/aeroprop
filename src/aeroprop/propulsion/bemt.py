@@ -89,4 +89,4 @@ def run_bemt(pycfg, coordinates, plot_distributions=False):
     vu = np.asarray(wake.get_tangential_velocity())
    
 
-    return va, vr, vu
+    return va, vr, vu, driver.get_thrust(), driver.get_power()

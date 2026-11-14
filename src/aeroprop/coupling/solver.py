@@ -24,7 +24,7 @@ def run_bemt_LLT(bemt_pycfg, wing_LE_coords, alpha, span, root_chord, twist, nst
     wing_coords[:, 2] += wing_LE_coords[2]
 
     # Solve BEMT
-    va, vr, vu = run_bemt(bemt_pycfg, coordinates=wing_coords)
+    va, vr, vu, thrust, power = run_bemt(bemt_pycfg, coordinates=wing_coords)
 
     va = np.asarray(va)
     vr = np.asarray(vr)
