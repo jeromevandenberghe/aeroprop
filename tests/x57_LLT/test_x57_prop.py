@@ -24,7 +24,7 @@ R_hub = 0.1168 / 2.0
 collective_pitch = 0.0
 n_elements = 200
 
-blade_data = np.loadtxt(os.path.join(os.path.dirname(__file__),'geometry/x57_midspan_blade_geometry.txt'), skiprows = 1)
+blade_data = np.loadtxt(os.path.join(os.path.dirname(__file__),'geometry/blade_geometry.txt'), skiprows = 1)
 r_R_vect = np.array(blade_data[:, 0])
 radius_vect = r_R_vect * R_tip
 chords_vect = np.array(blade_data[:, 1])
@@ -92,7 +92,7 @@ r_vect = np.linspace(0.0, 1.5 * R_tip, nr)
 X, R = np.meshgrid(x_vect, r_vect)
 coordinates = np.column_stack((X.ravel(), R.ravel(), np.zeros(X.size)))
 
-#Run the bemt:
+# Run the bemt:
 va, vr, vu = run_bemt(pycfg, coordinates, True)
 va = va.reshape(R.shape)
 vr = vr.reshape(R.shape)

@@ -14,7 +14,6 @@ import os
 
 from sdpm.gmsh import MeshLoader
 
-
 # Wing geometry and freestream conditions.
 span = 3.048
 chord_ref = 0.7141
@@ -31,7 +30,7 @@ drag = []
 
 # Mesh.
 thisdir = os.path.dirname(os.path.abspath(__file__))
-mesh_file = os.path.join(thisdir, 'geometry', 'rectangularwingwithhighliftpropeller.msh')
+mesh_file = os.path.join(thisdir, 'geometry', 'wing_mesh.msh')
 
 for aoa in aoas_vect:
 

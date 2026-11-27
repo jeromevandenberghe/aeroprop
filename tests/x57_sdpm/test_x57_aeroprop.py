@@ -47,8 +47,8 @@ for aoa in aoas_vect:
 
     thisdir = os.path.dirname(os.path.abspath(__file__))
     geometry_dir = os.path.join(thisdir, 'geometry')
-    blade_file = os.path.join(geometry_dir, 'x57_midspan_blade_geometry.txt')
-    mesh_file = os.path.join(geometry_dir, 'rectangularwingwithhighliftpropeller.msh')
+    blade_file = os.path.join(geometry_dir, 'blade_geometry.txt')
+    mesh_file = os.path.join(geometry_dir, 'wing_mesh.msh')
 
     # BEMT mesh.
     blade_data = np.loadtxt(blade_file, skiprows=1)
@@ -117,7 +117,6 @@ for aoa in aoas_vect:
 
     qS = 0.5 * rho * vinf**2 * area
 
-    print('\n--- SDPM / BEMT X-57 blown-wing results ---')
     print('Panel count =', len(results['panel_centers']))
     print('Propeller centers (m) =', prop_centers)
     print('Wing area (m²) =', area)

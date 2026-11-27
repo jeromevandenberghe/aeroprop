@@ -28,7 +28,7 @@ R_hub = 0.1168 / 2.0
 collective_pitch = 0.0
 n_elements = 50
 
-blade_data = np.loadtxt(os.path.join(os.path.dirname(__file__), 'geometry/x57_midspan_blade_geometry.txt'), skiprows=1)
+blade_data = np.loadtxt(os.path.join(os.path.dirname(__file__), 'geometry/blade_geometry.txt'), skiprows=1)
 
 r_R_vect = np.array(blade_data[:, 0])
 radius_vect = r_R_vect * R_tip
@@ -148,7 +148,6 @@ for aoa in aoas:
     L = dico["CL"] * qS
     D = dico["CDi"] * qS
 
-    print("\n--- X-57 one-propeller BEMT-LLT results ---")
     print("Angle of attack =", aoa, "deg")
     print("CL =", dico["CL"])
     print("CDi =", dico["CDi"])
