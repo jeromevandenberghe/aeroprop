@@ -336,6 +336,7 @@ class LiftingLine:
             else:
                 # Reynolds number of each strip, with the local speed, size (n,)
                 reynolds = np.linalg.norm(v_loc, axis=1) * self._Vinf * np.asarray(self._wing.chord) / self._nu
+                
                 alpha_deg = np.degrees(np.asarray(alpha))
 
                 # size (n,)
