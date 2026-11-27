@@ -17,11 +17,11 @@ import os
 
 from sdpm.gmsh import MeshLoader
 
+
 # Wing geometry and freestream conditions.
 span = 3.048
 chord_ref = 0.7141
 area = span * chord_ref
-# vinf = 27.84
 vinf = 29.838
 rho = 1.225
 mach = 0.087674
@@ -45,7 +45,7 @@ for aoa in aoas_vect:
     problem.setFreestream(np.deg2rad(aoa), 0.0, mach)
 
     wing = sdpm.Body(mesh, 'Wing')
-    wing.addWake('wTe', chord_ref, 10)
+    wing.addWake('wTe', chord_ref, 30)
     wing.initialize(1, 1)
     problem.addBody(wing)
 
@@ -74,6 +74,9 @@ for aoa in aoas_vect:
 
     lift.append(L)
     drag.append(D)
+
+    print('CL SDPM:', solver.getLiftCoeff())
+    print('CD SDPM:', solver.getDragCoeff())
 
 # Save results.
 datas_matrix = np.zeros((len(aoas_vect), 3))

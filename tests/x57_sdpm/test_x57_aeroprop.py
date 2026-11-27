@@ -31,16 +31,7 @@ for aoa in aoas_vect:
     rho = 1.225
     alpha_deg = aoa
     mach = 0.087674
-
-    # Propeller position.
-    # prop_centers = np.array([[-0.259, -1.524, -0.108],
-    #                      [-0.259, -0.762, -0.108],
-    #                      [-0.259,  0.000, -0.108],
-    #                      [-0.259,  0.762, -0.108],
-    #                      [-0.259,  1.524, -0.108]])
-    prop_centers = np.array([
-                             [-0.259, 0.0, -0.108],
-                             ])
+    prop_centers = np.array([[-0.259, 0.0, -0.108],])
     rotation_sign = 1.0
 
     # Propeller geometry and operating conditions.
@@ -105,11 +96,6 @@ for aoa in aoas_vect:
         'solver': {'max_iter': 1000, 'tol': 1e-6},
     }
 
-    bemt_cfg_2 = bemt_cfg_1
-    bemt_cfg_3 = bemt_cfg_1 
-    bemt_cfg_4 = bemt_cfg_1 
-    bemt_cfg_5 = bemt_cfg_1
-    # bemt_cfg = [bemt_cfg_1, bemt_cfg_2, bemt_cfg_3, bemt_cfg_4, bemt_cfg_5]
     bemt_cfg = [bemt_cfg_1]
 
     # Initialize SDPM.
@@ -125,8 +111,6 @@ for aoa in aoas_vect:
 
     solver = sdpm.Solver(problem, vrb=1)
     solver.update()
-
-    # One-way BEMT-SDPM coupling.
     results = run_bemt_sdpm_solver(solver, bemt_cfg, prop_centers, rotation_sign=rotation_sign)
 
     qS = 0.5 * rho * vinf**2 * area

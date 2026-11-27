@@ -12,6 +12,7 @@ In AIAA Aviation 2021 Forum (p. 2510).
 """
 
 from aeroprop.polars.neuralfoil import get_liftingline_polars
+# from aeroprop.polars.xfoil import get_liftingline_polars
 from aeroprop.aero.liftingline import LiftingLine, make_wing
 import numpy as np
 import os
@@ -20,57 +21,79 @@ import os
 # Geometry
 span = 3.048
 root_chord = 0.7141
-twist = 0.0
-nstrips = 100
+twist = -0.23512
+nstrips = 20
 
 # Freestream
 vinf = 29.83829
-alpha = 0.0
 rho = 1.225
 nu = 1.46e-5
 
-# Wing mesh
-wing, x, z = make_wing(
-    y_sec=(0.0, span / 2.0),
-    chord_sec=(root_chord, root_chord),
-    twist_sec=(twist, twist),
-    nstrips=nstrips
-)
+# Angles of attack.
+aoas_vect = np.array([-5.0, -2.5, 0.0, 2.5, 5.0, 10.])
+lift = []
+drag = []
 
-# Get the polars of the GNEW5BP93B airfoil of the wing:
-wing_af_file = os.path.join(os.path.dirname(__file__), 'geometry/GNEW5BP93B.dat')
+for alpha in aoas_vect:
 
-aoa_bounds = [-20, 20]
-Reynolds_bounds = [500000.0, 3000000.0]
-n_aoa_vals = 100
-n_Re_vals = 100
+    # Wing mesh
+    wing, x, z = make_wing(
+        y_sec=(0.0, span / 2.0),
+        chord_sec=(root_chord, root_chord),
+        twist_sec=(twist, twist),
+        nstrips=nstrips
+    )
 
-polar_wing = get_liftingline_polars(aoa_bounds, Reynolds_bounds, n_aoa_vals, n_Re_vals, wing_af_file, None)
+    # Get the polars of the GNEW5BP93B airfoil of the wing:
+    wing_af_file = os.path.join(os.path.dirname(__file__), 'geometry/GNEW5BP93B.dat')
 
-# Run the lifting line solver:
-lifting = LiftingLine(wing, alpha=alpha, Vinf=vinf, local_speed=True, polar=polar_wing, nu=nu)
+    aoa_bounds = [-20, 20]
+    Reynolds_bounds = [200000.0, 3000000.0]
+    n_aoa_vals = 100
+    n_Re_vals = 100
 
-G = np.asarray(lifting.run())
-F, alpha_eff = lifting.forces(G)
+    polar_wing = get_liftingline_polars(aoa_bounds, Reynolds_bounds, n_aoa_vals, n_Re_vals, wing_af_file, None)
 
-# Aerodynamic coefficients
-alpha_rad = np.radians(alpha)
-u_inf = np.array([np.cos(alpha_rad), 0.0, np.sin(alpha_rad)])
-lift_dir = np.array([-np.sin(alpha_rad), 0.0, np.cos(alpha_rad)])
+    # Run the lifting line solver:
+    lifting = LiftingLine(wing, alpha=alpha, Vinf=vinf, local_speed=True, polar=polar_wing, nu=nu)
 
-lift = np.dot(F, lift_dir)
-drag = np.dot(F, u_inf)
+    G = np.asarray(lifting.run())
+    F, alpha_eff = lifting.forces(G)
 
-area = float(np.sum(wing.delta_A))
+    # Aerodynamic coefficients
+    alpha_rad = np.radians(alpha)
+    u_inf = np.array([np.cos(alpha_rad), 0.0, np.sin(alpha_rad)])
+    lift_dir = np.array([-np.sin(alpha_rad), 0.0, np.cos(alpha_rad)])
 
-CL = np.sum(lift) / area
-CDi = np.sum(drag) / area
+    Lift = np.dot(F, lift_dir)
+    Drag = np.dot(F, u_inf)
 
-# Aerodynamic forces
-L = CL * 0.5 * rho * vinf**2 * area
-D = CDi * 0.5 * rho * vinf**2 * area
+    area = float(np.sum(wing.delta_A))
 
-print("CL = ", CL)
-print("CDi = ", CDi)
-print("Lift = ", L, "N")
-print("Induced drag = ", D, "N")
+    CL = np.sum(Lift) / area
+    CDi = np.sum(Drag) / area
+
+    # Aerodynamic forces
+    L = CL * 0.5 * rho * vinf**2 * area
+    D = CDi * 0.5 * rho * vinf**2 * area
+
+    print("CL = ", CL)
+    print("CDi = ", CDi)
+    print("Lift = ", L, "N")
+    print("Induced drag = ", D, "N")
+    lift.append(L)
+    drag.append(D)
+
+
+# Save results.
+thisdir = os.path.dirname(os.path.abspath(__file__))
+datas_matrix = np.zeros((len(aoas_vect), 3))
+datas_matrix[:, 0] = aoas_vect
+datas_matrix[:, 1] = np.array(lift)
+datas_matrix[:, 2] = np.array(drag)
+
+results_dir = os.path.join(thisdir, 'Results')
+os.makedirs(results_dir, exist_ok=True)
+
+np.savetxt(os.path.join(results_dir, 'datas_clean_wing.txt'), datas_matrix,
+           header='AoA (deg)    Lift (N)    Drag (N)')

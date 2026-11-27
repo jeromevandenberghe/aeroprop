@@ -54,7 +54,7 @@ pycfg = {
     },
 
     "performance_map": {
-    "vinf_vect": [27.84],
+    "vinf_vect": [29.83829],
     "Omega_vect": [4550.0 * 2.0 * np.pi / 60.0],
     "collective_pitch_vect": [0.0],
     "altitude_vect": [0.0],
@@ -72,7 +72,7 @@ pycfg = {
     },
 
     "freestream": {
-        "vinf": 27.84,
+        "vinf": 29.83829,
         "altitude": 0.0,
         "Omega": 4550.0 * 2.0 * np.pi / 60.0,
         "aoa": 0.0,
