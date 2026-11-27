@@ -2,9 +2,6 @@
 This file aims at reproducing the rectangular wing of the X-57 prototype
 without the propeller, using SDPM.
 
-The clean-wing results are compared with the blown-wing results obtained
-using the BEMT-SDPM coupling.
-
 References:
 - Sheridan, C. N., Pham, D. D., & Whiteside, S. (2021).
 Evaluation of VSPAERO analysis capabilities for conceptual design of aircraft
@@ -52,7 +49,7 @@ for aoa in aoas_vect:
     solver = sdpm.Solver(problem, vrb=1)
     solver.update()
 
-    # Run aerodynamic analysis without propeller-induced velocity.
+    # Run aerodynamic analysis without propeller induced velocity.
     solver.run()
 
     # Aerodynamic coefficients.
@@ -64,7 +61,6 @@ for aoa in aoas_vect:
     L = CL * qS
     D = CDi * qS
 
-    print('\n--- SDPM X-57 clean-wing results ---')
     print('AoA (deg) =', aoa)
     print('Wing area (m²) =', area)
     print('CL =', CL)
@@ -75,9 +71,7 @@ for aoa in aoas_vect:
     lift.append(L)
     drag.append(D)
 
-    print('CL SDPM:', solver.getLiftCoeff())
-    print('CD SDPM:', solver.getDragCoeff())
-
+    
 # Save results.
 datas_matrix = np.zeros((len(aoas_vect), 3))
 datas_matrix[:, 0] = aoas_vect
@@ -87,5 +81,4 @@ datas_matrix[:, 2] = np.array(drag)
 results_dir = os.path.join(thisdir, 'Results')
 os.makedirs(results_dir, exist_ok=True)
 
-np.savetxt(os.path.join(results_dir, 'datas_clean_wing.txt'), datas_matrix,
-           header='AoA (deg)    Lift (N)    Drag (N)')
+np.savetxt(os.path.join(results_dir, 'datas_clean_wing.txt'), datas_matrix, header='AoA (deg)    Lift (N)    Drag (N)')

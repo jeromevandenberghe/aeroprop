@@ -1,9 +1,11 @@
-"""X-57 rectangular wing with one mid-span propeller: BEMT/Conway + SDPM.
+"""
+This file aims at reproducing the rectangular wing of the X-57 prototype
+with the propeller, using SDPM.
 
-Run from the aeroprop repository root:
-    python3 tests/x57_sdpm/test_x57_sdpm_prop.py
-
-The full-wing Gmsh mesh has x=0 at the leading edge and y=0 at mid-span.
+References:
+- Sheridan, C. N., Pham, D. D., & Whiteside, S. (2021).
+Evaluation of VSPAERO analysis capabilities for conceptual design of aircraft
+with propeller-blown wings. AIAA Aviation 2021 Forum (p. 2510).
 """
 
 import os

@@ -1,6 +1,5 @@
 """
-This file aims at reproducing a rectangular propeller-blown wing of the x-57 prototype. 
-The setup is composed of one rectangular wing with one prop at the center. 
+This file aims at reproducing a propeller of the x-57 prototype. 
 Our results are compared with a study in which an Actuator Disk model is used for the propeller, 
 and the Reynolds Averaged Navier Stokes equations are solved for the aerodynamics, using Overflow. 
 
