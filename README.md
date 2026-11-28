@@ -39,6 +39,3 @@ pip install -e .
 AeroProp supports external aerodynamic and propulsion solvers,
 which can be installed independently.
 
-## License
-
-MIT License.
