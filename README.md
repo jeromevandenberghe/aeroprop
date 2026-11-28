@@ -5,7 +5,7 @@ and propulsion simulations.
 
 ## Features
 
-- Interfaces to the following aerodynamic solvers: SDPM, BLASTER
+- Interfaces to the following aerodynamic solvers: SDPM, BLASTER, Lifting Line theory
 - Interfaces to the BEMT propulsion solver
 - Aerodynamics propulsion coupling (one way for now)
 - Support for distributed propulsion configurations
