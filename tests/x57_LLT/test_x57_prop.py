@@ -93,7 +93,7 @@ X, R = np.meshgrid(x_vect, r_vect)
 coordinates = np.column_stack((X.ravel(), R.ravel(), np.zeros(X.size)))
 
 # Run the bemt:
-va, vr, vu = run_bemt(pycfg, coordinates, True)
+va, vr, vu, thrust, power = run_bemt(pycfg, coordinates, True)
 va = va.reshape(R.shape)
 vr = vr.reshape(R.shape)
 vu = vu.reshape(R.shape)
