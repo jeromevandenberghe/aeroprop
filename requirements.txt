@@ -1,6 +1,7 @@
-mat4py
 numpy
-matplotlib
 scipy
+matplotlib
 neuralfoil
+aerosandbox
+mat4py
 gmsh
