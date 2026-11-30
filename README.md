@@ -23,47 +23,61 @@ The framework is organized into three main modules:
 
 The following instructions are intended for Linux (Ubuntu).
 
-1. Clone the repository
+### 1. Clone the repository
 
 Open a terminal and run:
 
+```bash
 git clone https://github.com/jeromevandenberghe/aeroprop.git
 cd aeroprop
+```
 
-2. Create a virtual environment
+### 2. Create a virtual environment
 
 Create a Python virtual environment to isolate the project's dependencies:
 
+```bash
 python3 -m venv aeroprop_env
+```
 
 Activate the environment:
 
+```bash
 source aeroprop_env/bin/activate
+```
 
-Once activated, (aeroprop_env) should appear at the beginning of your terminal prompt.
+Once activated, `(aeroprop_env)` should appear at the beginning of your terminal prompt.
 
-If the venv module is not installed, run:
+If the `venv` module is not installed, run:
 
+```bash
 sudo apt install python3-venv
+```
 
-3. Install the dependencies
+### 3. Install the dependencies
 
 Upgrade pip:
 
+```bash
 python -m pip install --upgrade pip
+```
 
 Install the required Python libraries:
 
+```bash
 python -m pip install -r requirements.txt
+```
 
-4. Install AeroProp
+### 4. Install AeroProp
 
 Install AeroProp in editable mode:
 
+```bash
 python -m pip install -e .
+```
 
 Editable mode allows modifications to the Python source code without reinstalling the package.
 
-External Solvers
+## External Solvers
 
-AeroProp supports several external aerodynamic and propulsion solvers. These are not included in requirements.txt and must be installed separately when needed.
+AeroProp supports several external aerodynamic and propulsion solvers. These are not included in `requirements.txt` and must be installed separately when needed.
